@@ -1,7 +1,6 @@
 """Grid-based path planning: A*, C-space inflation and path shortcutting.
 
-Pure NumPy / stdlib — no simulator or GUI dependencies, so this module is
-unit-tested in isolation (see ``tests/test_planning.py``).
+Pure NumPy / stdlib — no simulator or GUI dependencies.
 
 Grids are boolean ``numpy`` arrays indexed ``[row, col]`` where ``True`` means
 occupied.

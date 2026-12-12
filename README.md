@@ -1,6 +1,5 @@
-﻿# Mobile Robot Navigation in CoppeliaSim
+# Mobile Robot Navigation in CoppeliaSim
 
-[![tests](https://github.com/PetrSemiguk/mobile-robot-navigation/actions/workflows/tests.yml/badge.svg)](https://github.com/PetrSemiguk/mobile-robot-navigation/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![CoppeliaSim](https://img.shields.io/badge/sim-CoppeliaSim-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -13,7 +12,7 @@ fallback. A PyQt5 operator console runs all of it.
 
 ![demo](docs/media/demo.gif)
 
-<sub>Demo at 4× speed · Coursework report: [docs/report.pdf](docs/report.pdf)</sub>
+<sub>Demo at 4× speed</sub>
 
 ---
 
@@ -122,7 +121,7 @@ pip install -e .
 ```
 ├── src/robot_nav/
 │   ├── config.py          # all tunable parameters
-│   ├── planning.py        # A*, inflation, shortcutting (pure NumPy, unit-tested)
+│   ├── planning.py        # A*, inflation, shortcutting (pure NumPy)
 │   ├── mapping.py         # scene geometry -> occupancy grid
 │   ├── robot.py           # ZMQ Remote API wrapper: wheels, pose, camera, sensors
 │   ├── __main__.py        # entry point
@@ -130,19 +129,9 @@ pip install -e .
 │       ├── main_window.py # operator console + control loop + path follower
 │       ├── map_widget.py  # interactive navigation map
 │       └── style.py       # dark theme
-├── tests/                 # pytest suite for the planning core (runs in CI)
 ├── scenes/arena.ttt       # CoppeliaSim scene: ~8×6 m room with partitions and boxes
-└── docs/                  # report (PDF), demo GIF, screenshot
+└── docs/media/            # demo GIF, screenshot
 ```
-
-## Tests
-
-```bash
-pip install -e ".[dev]"
-pytest
-```
-
-The planning core has no simulator or GUI dependencies, so GitHub Actions tests it on every push.
 
 ## Limitations and future work
 
@@ -154,8 +143,6 @@ The planning core has no simulator or GUI dependencies, so GitHub Actions tests 
   the Dynamic Window Approach would anticipate them.
 - The follower could use full pure-pursuit curvature control for tighter tracking at higher speeds.
 
-## About
+## License
 
-Coursework for **6FTC2061 Mobile Robots and Drones**, BEng Robotics and Artificial Intelligence (2026).
-Author: **Petr Semiguk**. Released under the [MIT License](LICENSE).
-
+[MIT](LICENSE)
