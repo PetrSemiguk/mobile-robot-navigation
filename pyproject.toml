@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-nav"
+version = "1.0.0"
+description = "Click-to-navigate autonomous mobile robot in CoppeliaSim: scene-to-occupancy-grid mapping, A* planning, pure-pursuit-style control and a PyQt5 operator UI."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Petr Semiguk" }]
+dependencies = [
+    "numpy>=1.20",
+    "PyQt5>=5.15",
+    "coppeliasim-zmqremoteapi-client>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+robot-nav = "robot_nav.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
