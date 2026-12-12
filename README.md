@@ -69,9 +69,9 @@ $$v = \frac{r(\omega_L+\omega_R)}{2}, \qquad \omega = \frac{r(\omega_R-\omega_L)
 
 ### Control law
 
-$$e = \mathrm{wrap}\big(\operatorname{atan2}(y_t-y,\,x_t-x)-\theta\big), \qquad \omega_{cmd} = \mathrm{clip}(K e,\ \pm\omega_{max})$$
+$$e = \mathrm{wrap}\big(\mathrm{atan2}(y_t-y,\ x_t-x)-\theta\big), \qquad \omega_{cmd} = \mathrm{clip}(K e,\ \pm\omega_{max})$$
 
-$$v_{cmd} = v_{ref}\cdot s_{prox}\cdot \max(0.25,\cos e)\cdot \min\!\left(1,\ \tfrac{d_{goal}}{0.5}+0.25\right)$$
+$$v_{cmd} = v_{ref}\cdot s_{prox}\cdot \max(0.25,\cos e)\cdot \min\left(1,\ \tfrac{d_{goal}}{0.5}+0.25\right)$$
 
 ### Key parameters
 
